@@ -427,9 +427,9 @@
             <tr>
               <td><strong>UI, UX &amp; Theming</strong></td>
               <td><span class="badge b-mod">Good Base</span></td>
-              <td>60–120s opaque spinner; zero route code-splitting; no root crash boundary; half-wired dark mode; legacy internal brand names; no free-vs-paid tiering.</td>
-              <td>Refine theme &amp; card polish, add stage-progress loader + ErrorBoundary + lazy routes, and introduce Free Basic vs. Paid Full Report behind a mock checkout gateway.</td>
-              <td><span class="badge b-p0">Track A</span></td>
+              <td>60–120s opaque spinner; zero route code-splitting; no root crash boundary; half-wired dark mode; legacy brand names; UI tokens/fonts trapped in one repo; no free-vs-paid tiering.</td>
+              <td>Track A: Polish theme/cards in place, add stage-progress loader + ErrorBoundary + lazy routes, and Free Basic vs. Paid Full mock checkout. Track B: Extract <code>@org/design-tokens</code> + <code>@org/ui</code> for multi-product reuse.</td>
+              <td><span class="badge b-p0">Track A + B</span></td>
             </tr>
             <tr>
               <td><strong>Observability &amp; Resiliency</strong></td>
@@ -495,7 +495,7 @@
       </div>
 
       <div class="callout amber">
-        <strong>Track A Guardrail (What We Intentionally Skip):</strong> No refactoring of monolithic Edge Functions, no twin-wizard consolidation, no Deno-to-Redis rate-limit rewrites, and no Angular migration. Freeze V1 feature scope once Beta launches.
+        <strong>Track A Guardrail (What We Intentionally Skip):</strong> No refactoring of monolithic Edge Functions, no twin-wizard consolidation, no premature extraction of shared npm UI packages (clean tokens in place now; extract in V2), no Deno-to-Redis rewrites, and no Angular migration. Freeze V1 feature scope once Beta launches.
       </div>
     </section>
 
@@ -598,9 +598,9 @@
           </thead>
           <tbody>
             <tr>
-              <td><strong>Frontend</strong></td>
-              <td><strong>Keep React 18</strong><br/><em>(Do not rewrite to Angular)</em></td>
-              <td>Existing React + Tailwind + WCAG AA design system is already built and verified. Rewriting in Angular adds 4–6 weeks of rework with zero customer benefit; consolidate twin wizards and add lazy loading instead.</td>
+              <td><strong>Frontend &amp; Shared Design System</strong></td>
+              <td><strong>Keep React 18 + Extract <code>@org/design-tokens</code> &amp; <code>@org/ui</code></strong><br/><em>(Do not rewrite to Angular)</em></td>
+              <td>Existing React + Tailwind + WCAG AA design system + self-hosted fonts are already built. Rewriting in Angular adds 4–6 weeks of rework; instead, extract framework-agnostic CSS tokens/fonts (<code>@org/design-tokens</code>) and versioned React primitives (<code>@org/ui</code> + Storybook) so future products share one consistent UI foundation.</td>
             </tr>
             <tr>
               <td><strong>Authentication &amp; BFF</strong></td>
@@ -698,7 +698,7 @@
             </thead>
             <tbody>
               <tr>
-                <td><strong>Phase 1:</strong> CI/CD pipelines, Java BFF + Auth0 (<code>HttpOnly</code> cookies), Postgres/Redis, typed REST APIs, Sentry + OTel</td>
+                <td><strong>Phase 1:</strong> CI/CD pipelines, shared <code>@org/design-tokens</code> + <code>@org/ui</code> packages (Storybook), Java BFF + Auth0 (<code>HttpOnly</code> cookies), Postgres/Redis, typed REST APIs, Sentry + OTel</td>
                 <td><strong>2.5–3.5 weeks</strong></td>
                 <td>4.5–6 weeks</td>
               </tr>
